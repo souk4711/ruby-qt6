@@ -16,7 +16,12 @@ void Init_kformat(Module rb_mQt6KCoreAddons)
             // Constructor
             .define_constructor(Constructor<KFormat>())
             // Public Functions
+#if KCOREADDONS_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+            .define_method<QString (KFormat::*)(double, int, KFormat::BinaryUnitDialect, KFormat::BinarySizeUnits) const>("format_byte_size", &KFormat::formatByteSize, Arg("size"), Arg("precision") = static_cast<int>(1), Arg("dialect") = static_cast<KFormat::BinaryUnitDialect>(KFormat::DefaultBinaryDialect), Arg("units") = static_cast<KFormat::BinarySizeUnits>(KFormat::DefaultBinaryUnits))
+            .define_method<QString (KFormat::*)(double, int, KFormat::BinaryUnitDialect, KFormat::BinarySizeUnits, KFormat::ByteSizeFormatOptions) const>("format_byte_size", &KFormat::formatByteSize, Arg("size"), Arg("precision"), Arg("dialect"), Arg("units"), Arg("options"))
+#else
             .define_method("format_byte_size", &KFormat::formatByteSize, Arg("size"), Arg("precision") = static_cast<int>(1), Arg("dialect") = static_cast<KFormat::BinaryUnitDialect>(KFormat::DefaultBinaryDialect), Arg("units") = static_cast<KFormat::BinarySizeUnits>(KFormat::DefaultBinaryUnits))
+#endif
             .define_method("format_decimal_duration", &KFormat::formatDecimalDuration, Arg("msecs"), Arg("decimal_places") = static_cast<int>(2))
             .define_method("_format_distance", &KFormat::formatDistance, Arg("distance"), Arg("options"))
             .define_method("_format_duration", &KFormat::formatDuration, Arg("msecs"), Arg("options"))

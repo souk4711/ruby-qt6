@@ -106,7 +106,7 @@ namespace :bindgen do
     upinc(pkg: "qt6-tools-6.12.0-1")
     upinc(pkg: "qt6-webengine-6.140.0-1")
     upinc(pkg: "qt6-webview-6.12.0-1")
-    upinc(pkg: "kcoreaddons-6.32.0-1")
+    upinc(pkg: "kcoreaddons-6.33.0-1")
     upinc(pkg: "kguiaddons-6.32.0-1")
     upinc(pkg: "kwidgetsaddons-6.32.0-1")
   end
